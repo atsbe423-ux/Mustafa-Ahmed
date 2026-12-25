@@ -1,149 +1,398 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131c">
-<title>مصروفي AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>RENGX | MALIK AI</title>
 
 <style>
-:root{--bg:#0d1018;--panel:#171e2b;--line:#30394e;--txt:#f3f5fa;--muted:#a3aec1;--accent:#9b8cff}
+:root {
+  --bg:#0b1220;
+  --panel:#121e30;
+  --panel2:#1a2940;
+  --line:#293b54;
+  --text:#f4f6fa;
+  --muted:#9baac0;
+  --gold:#e9b832;
+  --user:#263a55;
+}
+body.light {
+  --bg:#f2f5f9;
+  --panel:#ffffff;
+  --panel2:#e9eef5;
+  --line:#d7dfeb;
+  --text:#182438;
+  --muted:#65748a;
+  --user:#e5edf8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% 0,#29234d,transparent 40%),var(--bg);color:var(--txt);font-family:system-ui,Tahoma,Arial;min-height:100vh}
-.wrap{max-width:850px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#b9adff,#7665ed);color:#19142f;display:grid;place-items:center;font-size:24px}
-.tag{color:#7be0b4;border:1px solid #315947;border-radius:20px;padding:6px 10px;font-size:11px}
-.intro{text-align:center;padding:30px 0 15px}
-.intro h1{font-size:26px;margin:8px}
-.intro p,.hint{color:var(--muted);font-size:12px}
-.msgs{flex:1;display:flex;flex-direction:column;gap:13px;padding:14px 0 20px}
-.msg{white-space:pre-wrap;line-height:1.85;padding:13px 15px;border-radius:16px;max-width:92%;font-size:14px;overflow-wrap:anywhere}
-.user{align-self:flex-start;background:#302b58;border:1px solid #51488c}
-.bot{align-self:flex-end;background:var(--panel);border:1px solid var(--line)}
-.composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%);padding:12px 0 18px}
-.box{background:var(--panel);border:1px solid #414b63;border-radius:18px;padding:10px}
-.box textarea{width:100%;resize:vertical;min-height:66px;max-height:180px;background:transparent;border:0;outline:0;color:white;font:inherit;padding:8px}
-.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.actions button,.filelabel{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#222a3d;color:#e4e8f1;font:inherit;font-size:12px;cursor:pointer}
-.actions .send{background:var(--accent);color:#17132c;border:0;font-weight:800;padding:11px 22px}
-.send:disabled{opacity:.5}
-.hint{text-align:center;margin:8px 0}
-.status{font-size:11px;color:#e8c77b;min-height:16px;margin-top:7px}
-@media(max-width:420px){.intro h1{font-size:22px}.msg{max-width:98%}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,Tahoma,Arial;min-height:100vh;
+  transition:.2s;
+}
+button,textarea{font:inherit}
+.app{max-width:1000px;margin:auto;min-height:100vh;
+display:flex;flex-direction:column;padding:0 16px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 0;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ background:linear-gradient(135deg,#f5d36c,#d99b12);
+ color:#142238;display:grid;place-items:center;
+ font-size:29px;font-weight:1000;
+}
+.brand-name{font-size:21px;letter-spacing:1px}
+.brand-sub{font-size:10px;color:var(--muted)}
+.tools{display:flex;gap:7px}
+.iconbtn{
+ border:1px solid var(--line);background:var(--panel);
+ color:var(--text);border-radius:11px;padding:9px 11px;
+ cursor:pointer;
+}
+.intro{text-align:center;padding:38px 10px 15px}
+.intro h1{font-size:27px;margin:10px 0}
+.intro p{color:var(--muted);font-size:13px}
+.malik{
+ width:65px;height:65px;margin:auto;border-radius:22px;
+ background:var(--panel2);border:1px solid var(--gold);
+ color:var(--gold);display:grid;place-items:center;
+ font-size:30px;font-weight:bold;
+}
+.tag{color:var(--gold);font-size:12px}
+.messages{
+ flex:1;display:flex;flex-direction:column;gap:14px;
+ padding:18px 0;min-height:180px;
+}
+.msg{
+ max-width:90%;padding:13px 16px;border-radius:17px;
+ line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:14px;
+}
+.bot{align-self:flex-start;background:var(--panel);
+ border:1px solid var(--line)}
+.user{align-self:flex-end;background:var(--user);
+ border:1px solid var(--line)}
+.msg-actions{display:flex;gap:8px;margin-top:8px}
+.msg-actions button{
+ background:transparent;border:0;color:var(--muted);
+ cursor:pointer;font-size:12px;
+}
+.composer{
+ position:sticky;bottom:0;padding:12px 0 18px;
+ background:var(--bg);
+}
+.box{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:19px;padding:11px;
+}
+textarea{
+ width:100%;min-height:65px;max-height:170px;resize:vertical;
+ border:0;outline:0;background:transparent;color:var(--text);
+ padding:9px;font-size:15px;
+}
+.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.action{
+ border:1px solid var(--line);background:var(--panel2);
+ color:var(--text);border-radius:11px;padding:10px 12px;
+ cursor:pointer;font-size:13px;
+}
+.send{
+ background:var(--gold);color:#182438;border:0;
+ font-weight:900;padding:11px 20px;
+}
+.action:disabled,.send:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:11px;color:var(--gold);padding:8px 3px;min-height:20px}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
+.file-name{font-size:11px;color:var(--gold);padding:5px}
+select{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--line);padding:9px;border-radius:10px;
+}
+@media(max-width:500px){
+ .brand-name{font-size:18px}
+ .intro h1{font-size:22px}
+ .msg{max-width:97%}
+ .action{padding:9px}
+}
 </style>
 </head>
 
 <body>
-<main class="wrap">
-<header class="top">
-<div class="brand"><div class="logo">م</div>مصروفي</div>
-<span class="tag">مساعدك الذكي</span>
+<div class="app">
+
+<header>
+ <div class="brand">
+  <div class="logo">R</div>
+  <div>
+   <div class="brand-name">RENGX</div>
+   <div class="brand-sub">ENGINEERING INTELLIGENCE</div>
+  </div>
+ </div>
+ <div class="tools">
+  <select id="language" aria-label="Language">
+   <option value="ar">العربية</option>
+   <option value="en">English</option>
+  </select>
+  <button class="iconbtn" id="theme" title="تغيير المظهر">☀</button>
+ </div>
 </header>
 
 <section class="intro">
-<div style="font-size:32px">✦</div>
-<h1>أهلاً بيك، شنو ننجز اليوم؟</h1>
-<p>اسألني أو ارفع صورة أو ملف حتى أساعدك بفهمه.</p>
+ <div class="malik">M</div>
+ <div class="tag">MALIK AI ASSISTANT</div>
+ <h1 id="welcome">أهلاً بك، أنا مالك</h1>
+ <p id="subtitle">مساعدك الذكي للشرح والتحليل الهندسي.</p>
 </section>
 
-<section class="msgs" id="msgs">
-<div class="msg bot">هلا بيك! أنا مصروفي. أساعدك بالشرح والتلخيص وتحليل الصور والمخططات والملفات.</div>
+<section class="messages" id="messages">
+ <div class="msg bot" id="hello">
+ هلا بيك! أنا مالك، مساعدك الذكي من RENGX.
+أساعدك في المسائل والمعادلات والشرح الهندسي وتحليل الملفات والصور.
+ </div>
 </section>
 
 <section class="composer">
-<div class="box">
-<textarea id="q" placeholder="اكتب سؤالك هنا..."></textarea>
+ <div class="box">
+  <textarea id="question" placeholder="اكتب سؤالك إلى مالك..."></textarea>
 
-<div class="actions">
-<label class="filelabel">
-＋ إرفاق ملف
-<input id="file" type="file" accept=".txt,.md,.pdf,.jpg,.jpeg,.png,.webp" hidden>
-</label>
-<button class="send" id="send">إرسال ↑</button>
-</div>
+  <div class="file-name" id="fileName"></div>
 
-<div class="status" id="status"></div>
-</div>
-<div class="hint">يدعم الصور وملفات PDF والنصوص. حدود الاستخدام تعتمد على مزود الخدمة.</div>
+  <div class="actions">
+   <label class="action" for="file">📎 الملفات</label>
+   <input id="file" type="file"
+    accept=".pdf,.txt,.md,.jpg,.jpeg,.png,.webp"
+    hidden>
+
+   <label class="action" for="camera">📷 الكاميرا</label>
+   <input id="camera" type="file" accept="image/*"
+    capture="environment" hidden>
+
+   <button class="action" id="mic">🎙 الصوت</button>
+   <button class="action" id="speak">🔊 قراءة الرد</button>
+   <button class="send" id="send">إرسال ↑</button>
+  </div>
+  <div class="status" id="status"></div>
+ </div>
+ <div class="hint" id="hint">
+ يدعم حالياً الصور وPDF وTXT وMD. ستضاف الصيغ الأخرى تدريجياً.
+ </div>
 </section>
-</main>
+</div>
 
 <script>
-const msgs=document.getElementById('msgs');
-const q=document.getElementById('q');
-const fileInput=document.getElementById('file');
-const statusEl=document.getElementById('status');
-const sendBtn=document.getElementById('send');
+const $ = id => document.getElementById(id);
 
-function add(text,cls){
-const d=document.createElement('div');
-d.className='msg '+cls;
-d.textContent=text;
-msgs.appendChild(d);
-d.scrollIntoView({behavior:'smooth',block:'nearest'});
-return d;
+const messages = $('messages');
+const question = $('question');
+const fileInput = $('file');
+const cameraInput = $('camera');
+const statusBox = $('status');
+const sendBtn = $('send');
+
+let selectedFile = null;
+let lastReply = '';
+let lastLanguage = 'ar';
+
+function addMessage(text, type) {
+ const div = document.createElement('div');
+ div.className = 'msg ' + type;
+ div.textContent = text;
+ messages.appendChild(div);
+ div.scrollIntoView({behavior:'smooth',block:'nearest'});
+ return div;
 }
 
-fileInput.addEventListener('change',()=>{
-const file=fileInput.files[0];
-statusEl.textContent=file?'تم اختيار الملف: '+file.name:'';
+function selectFile(file) {
+ selectedFile = file || null;
+ $('fileName').textContent = file
+  ? '📎 ' + file.name
+  : '';
+ statusBox.textContent = file ? 'تم اختيار الملف.' : '';
+}
+
+fileInput.addEventListener('change', () =>
+ selectFile(fileInput.files[0]));
+
+cameraInput.addEventListener('change', () =>
+ selectFile(cameraInput.files[0]));
+
+async function sendMessage() {
+ const message = question.value.trim();
+ const file = selectedFile;
+
+ if (!message && !file) {
+  statusBox.textContent = 'اكتب سؤالك أو اختر ملفاً.';
+  return;
+ }
+
+ addMessage(
+  (message || 'حلل الملف المرفق.') +
+  (file ? '\n📎 ' + file.name : ''),
+  'user'
+ );
+
+ question.value = '';
+ sendBtn.disabled = true;
+
+ const pending = addMessage('مالك يفكر...','bot');
+ statusBox.textContent = 'جاري معالجة طلبك...';
+
+ try {
+  const form = new FormData();
+  form.append('message',
+   message || 'حلل الملف المرفق واشرح محتواه.');
+
+  if(file) form.append('file',file);
+
+  const response = await fetch('/api/chat',{
+   method:'POST',
+   body:form
+  });
+
+  const data = await response.json();
+
+  if(!response.ok)
+   throw new Error(data.error || 'حدث خطأ في الاتصال.');
+
+  lastReply = data.reply || 'لم يصل رد من النموذج.';
+  pending.textContent = lastReply;
+  statusBox.textContent = 'تم استلام الإجابة.';
+
+  selectFile(null);
+  fileInput.value = '';
+  cameraInput.value = '';
+
+ } catch(error) {
+  pending.textContent = 'حدث خطأ: ' + error.message;
+  statusBox.textContent = 'تعذر إرسال الطلب.';
+ } finally {
+  sendBtn.disabled = false;
+ }
+}
+
+sendBtn.addEventListener('click',sendMessage);
+
+question.addEventListener('keydown',e=>{
+ if(e.key === 'Enter' && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 });
 
-async function send(){
-const message=q.value.trim();
-const file=fileInput.files[0];
+// الوضع الليلي والنهاري
+const savedTheme = localStorage.getItem('rengx-theme');
+if(savedTheme === 'light') document.body.classList.add('light');
 
-if(!message&&!file){
-statusEl.textContent='اكتب سؤالك أو اختر ملفاً أولاً.';
-return;
+$('theme').onclick = () => {
+ document.body.classList.toggle('light');
+ localStorage.setItem(
+  'rengx-theme',
+  document.body.classList.contains('light') ? 'light' : 'dark'
+ );
+};
+
+// اللغات
+const translations = {
+ ar:{
+  dir:'rtl',
+  welcome:'أهلاً بك، أنا مالك',
+  subtitle:'مساعدك الذكي للشرح والتحليل الهندسي.',
+  placeholder:'اكتب سؤالك إلى مالك...',
+  send:'إرسال ↑',
+  hint:'يدعم حالياً الصور وPDF وTXT وMD. ستضاف الصيغ الأخرى تدريجياً.'
+ },
+ en:{
+  dir:'ltr',
+  welcome:'Hello, I am MALIK',
+  subtitle:'Your intelligent engineering assistant.',
+  placeholder:'Ask MALIK anything...',
+  send:'Send ↑',
+  hint:'Currently supports images, PDF, TXT and MD. More formats coming.'
+ }
+};
+
+function setLanguage(lang) {
+ const t = translations[lang];
+ document.documentElement.lang = lang;
+ document.documentElement.dir = t.dir;
+ $('welcome').textContent = t.welcome;
+ $('subtitle').textContent = t.subtitle;
+ question.placeholder = t.placeholder;
+ sendBtn.textContent = t.send;
+ $('hint').textContent = t.hint;
+ localStorage.setItem('rengx-language',lang);
+ lastLanguage = lang;
 }
 
-let shown=message||'حلل الملف المرفق واشرح محتواه.';
-if(file) shown+='\n📎 '+file.name;
+const savedLanguage = localStorage.getItem('rengx-language') || 'ar';
+$('language').value = savedLanguage;
+$('language').onchange = e => setLanguage(e.target.value);
+setLanguage(savedLanguage);
 
-add(shown,'user');
-q.value='';
+// الإدخال الصوتي وتحويل الكلام إلى نص
+let recognition = null;
+const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
 
-const pending=add('مصروفي يفكر...','bot');
-sendBtn.disabled=true;
-statusEl.textContent='جاري إرسال الطلب...';
+$('mic').onclick = () => {
+ if(!SpeechRecognition) {
+  statusBox.textContent =
+   'المتصفح لا يدعم التعرف على الصوت. جرّب Chrome.';
+  return;
+ }
 
-try{
-const formData=new FormData();
-formData.append('message',message||'حلل الملف المرفق واشرح محتواه.');
-if(file) formData.append('file',file);
+ if(recognition) {
+  recognition.stop();
+  recognition = null;
+  return;
+ }
 
-const response=await fetch('/api/chat',{
-method:'POST',
-body:formData
-});
+ recognition = new SpeechRecognition();
+ recognition.lang = lastLanguage === 'ar' ? 'ar-IQ' : 'en-US';
+ recognition.continuous = false;
+ recognition.interimResults = false;
 
-const data=await response.json();
-if(!response.ok) throw new Error(data.error||'تعذر الاتصال بالخدمة');
+ recognition.onstart = () =>
+  statusBox.textContent = 'مالك يستمع إليك...';
 
-pending.textContent=data.reply||'لم يصل رد من النموذج.';
-statusEl.textContent='تم استلام الإجابة.';
-fileInput.value='';
+ recognition.onresult = event => {
+  question.value +=
+   (question.value ? ' ' : '') +
+   event.results[0][0].transcript;
+  statusBox.textContent = 'تم تحويل صوتك إلى نص.';
+ };
 
-}catch(error){
-pending.textContent='حدث خطأ:\n'+error.message;
-statusEl.textContent='تعذر إرسال الطلب.';
-}finally{
-sendBtn.disabled=false;
-}
-}
+ recognition.onerror = () =>
+  statusBox.textContent = 'تعذر استخدام الميكروفون.';
 
-sendBtn.addEventListener('click',send);
+ recognition.onend = () => recognition = null;
+ recognition.start();
+};
 
-q.addEventListener('keydown',e=>{
-if(e.key==='Enter'&&!e.shiftKey){
-e.preventDefault();
-send();
-}
-});
+// قراءة الإجابة صوتياً
+$('speak').onclick = () => {
+ if(!lastReply) {
+  statusBox.textContent = 'لا توجد إجابة لقراءتها.';
+  return;
+ }
+
+ if(!window.speechSynthesis) {
+  statusBox.textContent = 'ميزة الصوت غير مدعومة.';
+  return;
+ }
+
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(lastReply);
+ utterance.lang = lastLanguage === 'ar' ? 'ar-IQ' : 'en-US';
+ utterance.rate = 0.95;
+ speechSynthesis.speak(utterance);
+};
 </script>
 </body>
 </html>
